@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Conecta Toledo: em breve</title>
+<meta name="description" content="Um passeio por Toledo, no Paraná, da manhã à noite: lugares, sabores, comércio e bairros. O site está chegando.">
+<link rel="canonical" href="https://conectatoledo.github.io/">
+<meta name="theme-color" content="#0b1f3f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Conecta Toledo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Conecta Toledo: em breve">
+<meta property="og:description" content="Um passeio por Toledo, no Paraná, da manhã à noite. O site está chegando.">
+<meta property="og:url" content="https://conectatoledo.github.io/">
+<meta property="og:image" content="https://conectatoledo.github.io/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deck do Parque do Povo, com o nome Toledo em letras de vidro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:900;font-stretch:62% 125%;font-display:swap;src:url(fontes/archivo.woff2) format('woff2')}
+@font-face{font-family:Urbanist;font-weight:500 800;font-display:swap;src:url(fontes/urbanist.woff2) format('woff2')}
+:root{--mag:#d1006c;--mag2:#ab0058;--ceu:#6fd0ff;--fio:rgba(255,255,255,.34);--alt:max(100svh,560px)}
+*{box-sizing:border-box}
+html{background:#0b1f3f}
+body{margin:0;font:500 17px/1.5 Urbanist,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,p{margin:0}img{display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+.fr{display:inline-block}
+
+.vidro{background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 38%,rgba(255,255,255,.09)),rgba(9,26,58,.56);-webkit-backdrop-filter:blur(22px) saturate(1.75) brightness(.74);backdrop-filter:blur(22px) saturate(1.75) brightness(.74);border:1px solid var(--fio);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 26px rgba(255,255,255,.06),0 34px 70px -28px rgba(2,10,34,.75)}
+@supports not (backdrop-filter:blur(2px)){.vidro{background:rgba(12,30,64,.9)}}
+
+main{position:relative;height:var(--alt);overflow:hidden}
+.marca{position:absolute;z-index:3;top:20px;left:max(16px,calc(50vw - 620px));height:62px;padding:0 24px 0 8px;border-radius:99px;display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.02em}
+.marca img{width:46px;height:46px;object-fit:contain;padding:4px;background:#fff;border-radius:50%}
+
+.quadro{position:absolute;top:0;left:50%;width:max(100vw,calc(var(--alt)*1.2208));aspect-ratio:2560/2097;transform:translateX(calc(var(--fx,.5)*-100%))}
+.quadro img,.quadro svg{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.quadro svg{overflow:visible;filter:drop-shadow(0 10px 26px rgba(4,26,74,.42))}
+.quadro .veu{position:absolute;inset:0;background:linear-gradient(rgba(4,44,122,.44),rgba(4,48,124,.12) 32%,transparent 46%,rgba(8,20,48,.32))}
+.quadro canvas{position:absolute;opacity:0}
+.letra{font-family:Archivo,Urbanist,sans-serif;font-weight:900;font-size:500px;fill:#fff;visibility:hidden}
+.quadro.pronto:not(.vidrada) .letra,.quadro.pronto .frase-l{visibility:visible}
+.quadro.vidrada canvas{opacity:1;will-change:transform;animation:sobe 1.5s cubic-bezier(.16,.84,.24,1) both .15s}
+@keyframes sobe{from{opacity:0;transform:translateY(34%)}}
+.frase-l{font:700 112px Urbanist,sans-serif;fill:#fff;letter-spacing:-.02em;visibility:hidden;animation:surge .9s both 1s}
+@keyframes surge{from{opacity:0}}
+
+.cartao{position:absolute;z-index:2;left:50%;bottom:64px;translate:-50% 0;width:min(1000px,100% - 32px);border-radius:36px;padding:32px 36px;display:grid;grid-template-columns:1.15fr auto;gap:18px 44px;align-items:center}
+h1{font-size:clamp(30px,3.5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.cartao p{margin-top:12px;font-size:19px;line-height:1.4;color:#eef5ff}
+.cartao .rot{margin:0 0 12px;font-size:17px;font-weight:700;color:#fff}
+.acoes{display:flex;gap:9px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.62);background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.09) 42%,rgba(255,255,255,.14));box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -12px 16px -12px rgba(255,255,255,.3),0 12px 24px -16px rgba(2,10,34,.9);transition:transform .3s cubic-bezier(.3,1.5,.5,1),border-color .25s}
+.bt.p{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 44%,rgba(90,0,46,.22)),var(--mag);border-color:rgba(255,255,255,.5)}
+.bt.p:hover{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 44%,rgba(90,0,46,.22)),var(--mag2)}
+@media(hover:hover){.bt:hover{transform:translateY(-2px);border-color:#fff}}
+.bt:active{transform:scale(.96)}
+.cr{position:absolute;z-index:2;left:16px;bottom:16px;min-height:32px;padding:0 14px;border-radius:99px;display:flex;align-items:center;font-size:13.5px;font-weight:600;white-space:pre;color:#eef5ff}
+.cr a{text-decoration:none}.cr a:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media(min-width:901px) and (max-height:740px){.cartao{bottom:56px;padding:22px 32px;border-radius:32px}h1{font-size:33px}.cartao p{margin-top:8px;font-size:18px}.cartao .rot{margin:0 0 10px;font-size:16px}}
+@media(max-width:900px){.cartao{grid-template-columns:minmax(0,1fr);width:min(560px,100% - 24px)}}
+@media(max-width:560px){
+ .marca{top:12px;left:12px;height:54px;font-size:18px}.marca img{width:40px;height:40px}
+ .cartao{bottom:48px;padding:22px 20px 20px;border-radius:30px;gap:16px}
+ h1{font-size:clamp(27px,8vw,33px)}.cartao p{margin-top:9px;font-size:17px}.cartao .rot{margin-bottom:9px;font-size:16px}
+ .acoes{gap:7px}.bt{flex:1 1 auto;padding:0 12px;min-height:50px;font-size:16px}
+ .cr{left:12px;bottom:10px;min-height:28px;font-size:12.5px;padding:0 12px}
+}
+@media(max-width:350px){.cartao{padding:20px 16px 18px}.bt{padding:0 6px;font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.letra,.frase-l{visibility:visible!important}.quadro svg{left:50%;width:min(100vw,100%);height:auto;aspect-ratio:2560/2097;transform:translateX(-50%)}@media(max-width:860px){.quadro svg{top:64px}}</style></noscript>
+</head>
+<body>
+<main>
+<div class="quadro" id="quadro" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="img/deck-p.webp"><img src="img/deck.webp" alt=""></picture><div class="veu"></div><canvas></canvas><svg viewBox="0 0 2560 2097"><text class="letra" x="1280" y="800" text-anchor="middle">TOLEDO</text><text class="frase-l" x="262" y="414">Um dia em</text></svg></div>
+<header class="marca vidro"><img src="img/simbolo-t.webp" alt=""><b>Conecta Toledo</b></header>
+<section class="cartao vidro">
+<div><h1><span class="fr">O Conecta Toledo</span> <span class="fr">está chegando</span></h1><p><span class="fr"><span class="fr">Um passeio pela cidade,</span> <span class="fr">da manhã à noite:</span></span> <span class="fr"><span class="fr">lugares, sabores,</span> <span class="fr">comércio e bairros.</span></span></p></div>
+<div><p class="rot">Enquanto isso, acompanhe o Lucas:</p><div class="acoes"><a class="bt p" href="https://www.instagram.com/lucashdutra.lhd/" target="_blank" rel="noopener">Instagram</a><a class="bt" href="https://www.tiktok.com/@corretorsemrequisitos" target="_blank" rel="noopener">TikTok</a><a class="bt" href="https://www.youtube.com/@lucashdutratoledo" target="_blank" rel="noopener">YouTube</a></div></div>
+</section>
+<p class="cr vidro">Foto: <a href="https://commons.wikimedia.org/wiki/File:Parque_do_Povo_-_Toledo.jpg" target="_blank" rel="noopener">Guitoledo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a>, ajustada</p>
+</main>
+<script type="module" src="em-breve.js"></script>
+</body>
+</html>
